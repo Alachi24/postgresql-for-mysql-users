@@ -2,7 +2,7 @@
 
 > **Your username.** Examples show the author's Linux username, `chisa`. Run `whoami` to see yours. Wherever you see `<your-username>`, type your own name. Wherever you see `chisa` in an output, you will see yours.
 
-## The problem: no role that matches your Linux user
+## The problem: No role that matches your Linux user
 
 By default, `psql` connects as a PostgreSQL role with the **same name as your Linux user**. A fresh install has only the `postgres` role, so this fails:
 
@@ -62,7 +62,7 @@ CREATE DATABASE
 
 > **Template databases:** `CREATE DATABASE` copies `template1` by default. `template0` is a pristine copy you use when you need a different encoding or locale. MySQL has no equivalent. Its system schemas are `mysql`, `information_schema`, `performance_schema` and `sys`.
 
-### Setting the password safely
+### Setting the password
 
 Typing the password inside the command shows it on screen, and `psql` saves what you type to a history file. That is fine for a practice database. For anything real, set it privately instead:
 
@@ -105,7 +105,7 @@ Inside `psql`, `\conninfo` confirms it:
 
 You connected with no password. This is **peer authentication**: on a local Unix socket, PostgreSQL asks the operating system which Linux user is connecting and trusts that name if a role with the same name exists.
 
-The password you set is not used here. It applies to TCP connections, which is how applications, ORMs and GUI tools connect. See [who can connect, and how](04-config-and-access-rules.md).
+The password you set is not used here. It applies to TCP connections, which is how applications, ORMs, and GUI tools connect. See [who can connect, and how](04-config-and-access-rules.md).
 
 ## When peer authentication refuses you
 
@@ -135,6 +135,6 @@ To act as `postgres`, use `sudo -u postgres psql`, or connect as your own role.
 
 ## Roles, not users
 
-PostgreSQL has **roles**. `CREATE USER` is shorthand for `CREATE ROLE ... WITH LOGIN`. In MySQL an account is `'user'@'host'` and the host is part of its identity. In PostgreSQL, where a role may connect from is configured separately in `pg_hba.conf`.
+PostgreSQL has **roles**. `CREATE USER` is shorthand for `CREATE ROLE ... WITH LOGIN`. In MySQL an account is `'user'@'host'` and the host is part of its identity. In PostgreSQL, a separate file, `pg_hba.conf`, controls where a role may connect from.
 
 Next: [Run your first SQL](03-first-sql.md)

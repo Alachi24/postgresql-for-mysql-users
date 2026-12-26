@@ -11,7 +11,7 @@ The PostgreSQL column was tested on PostgreSQL 18.6. The MySQL column is standar
 | List tables | `SHOW TABLES;` | `\dt` |
 | Describe a table | `DESCRIBE notes;` | `\d notes` |
 | List users or roles | `SELECT user, host FROM mysql.user;` | `\du` |
-| Auto-numbered ID | `AUTO_INCREMENT` | `GENERATED ... AS IDENTITY` |
+| Automatically numbered ID | `AUTO_INCREMENT` | `GENERATED ... AS IDENTITY` |
 | Quit | `exit` | `\q` |
 
 ## Concepts that map differently

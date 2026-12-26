@@ -63,7 +63,7 @@ host    replication     all             127.0.0.1/32            scram-sha-256
 host    replication     all             ::1/128                 scram-sha-256
 ```
 
-The columns are TYPE, DATABASE, USER, ADDRESS and METHOD. PostgreSQL checks the rules **top to bottom** and uses the **first match**.
+The columns are `TYPE`, `DATABASE`, `USER`, `ADDRESS`, and `METHOD`. PostgreSQL checks the rules **top to bottom** and uses the **first match**.
 
 | Rule | Meaning |
 | --- | --- |
@@ -91,7 +91,7 @@ The password you set when creating the role is used whenever you connect over TC
 ## What differs from MySQL
 
 - **Authentication depends on how you connect.** The same role needs no password over the local socket but needs one over TCP. MySQL's closest equivalent is the `auth_socket` plugin, which checks that the operating system user name matches the MySQL user name. On Ubuntu, `sudo mysql` works without a password because Ubuntu's MySQL packaging uses `auth_socket` for `root`. A plain MySQL install from Oracle uses a password instead.
-- **Access rules live in a file.** MySQL stores them as `'user'@'host'` rows and changes them with SQL (`CREATE USER`, `GRANT`). In PostgreSQL, `pg_hba.conf` decides who may connect, and SQL `GRANT` decides what they can do afterwards.
+- **Access rules live in a file.** MySQL stores them as `'user'@'host'` rows and changes them with SQL (`CREATE USER`, `GRANT`). In PostgreSQL, `pg_hba.conf` decides who may connect, and SQL `GRANT` decides what they can do afterward.
 - **`localhost` is not the same in both.** In MySQL, `-h localhost` uses the **socket**. In PostgreSQL, `-h localhost` uses **TCP** and needs a password. To use the socket, leave out `-h`.
 
 Next: [MySQL to PostgreSQL cheat sheet](05-mysql-cheatsheet.md)
