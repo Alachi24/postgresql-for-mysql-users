@@ -1,0 +1,10 @@
+Chisaneme
+Aloni
+pgAdmin
+WSL
+WSL2
+LTS
+UTC
+SCRAM
+SHA
+SQL

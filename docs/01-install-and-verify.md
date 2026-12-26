@@ -9,7 +9,7 @@ sudo apt update
 sudo apt install postgresql
 ```
 
-On PostgreSQL 18, the contrib modules ship in the main package, so you do not need to name `postgresql-contrib` separately.
+On PostgreSQL 18, the contrib modules ship in the main package, so you do not need to name `postgresql-contrib`.
 
 ## Check the client version
 
@@ -97,7 +97,7 @@ systemctl status postgresql@18-main --no-pager
    Main PID: 299 (postgres)
 ```
 
-To confirm the server is really running, use either `pg_lsclusters` (status `online`) or the `postgresql@18-main` unit (`active (running)`).
+To confirm the server is running, use either `pg_lsclusters` (status `online`) or the `postgresql@18-main` unit (`active (running)`).
 
 If the output stops with `(END)` and a column of `~`, you are in a pager. Press `q` to leave it, or add `--no-pager` to the command.
 

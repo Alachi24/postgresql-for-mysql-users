@@ -17,11 +17,11 @@ You have used MySQL (or MariaDB) and want to start using PostgreSQL on a Linux c
 
 ## Prerequisites
 
-- Windows 10 or 11 with WSL2 and an Ubuntu distribution installed (`wsl --install` from an administrator PowerShell, then restart)
+- Windows 10 or 11 with Windows Subsystem for Linux 2 (WSL2) and an Ubuntu distribution installed (`wsl --install` from an administrator PowerShell, then restart)
 - A Linux user with `sudo` access
 - Basic SQL knowledge
 
-## Before you start: find your username
+## Before you start: Find your username
 
 This guide creates a PostgreSQL role with the **same name as your Linux username**. Find yours:
 
